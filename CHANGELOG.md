@@ -1,5 +1,14 @@
 # React Paragraphs
 
+8.3.0
+--------------------------------------------------------------------------------
+_Release Date: 2026-12-09_
+
+- Convert plugin and entity type annotations to attributes
+- Fix phpcs and PHPStan findings and fail CI on them
+- Removed back to dev
+- Replace github actions tests with shared test runner
+
 8.2.17
 --------------------------------------------------------------------------------
 _Release Date: 2023-09-08_
