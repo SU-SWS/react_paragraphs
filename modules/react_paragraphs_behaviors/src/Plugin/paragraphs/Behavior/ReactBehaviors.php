@@ -4,19 +4,21 @@ namespace Drupal\react_paragraphs_behaviors\Plugin\paragraphs\Behavior;
 
 use Drupal\Core\Entity\Display\EntityViewDisplayInterface;
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\paragraphs\Attribute\ParagraphsBehavior;
 use Drupal\paragraphs\Entity\Paragraph;
 use Drupal\paragraphs\ParagraphInterface;
 use Drupal\paragraphs\ParagraphsBehaviorBase;
+use Drupal\react_paragraphs_behaviors\Plugin\Derivative\ReactBehaviorsDeriver;
 
 /**
  * Paragraphs behavior plugin that builds its form from React behavior config.
- *
- * @ParagraphsBehavior(
- *   id = "react_paragraphs",
- *   admin_label = @Translation("React Paragraphs"),
- *   deriver = "Drupal\react_paragraphs_behaviors\Plugin\Derivative\ReactBehaviorsDeriver"
- * )
  */
+#[ParagraphsBehavior(
+  id: 'react_paragraphs',
+  label: new TranslatableMarkup('React Paragraphs'),
+  deriver: ReactBehaviorsDeriver::class,
+)]
 class ReactBehaviors extends ParagraphsBehaviorBase {
 
   /**

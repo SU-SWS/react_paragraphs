@@ -2,14 +2,16 @@
 
 namespace Drupal\react_paragraphs\Plugin\rest\resource;
 
-use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Entity\EntityFormBuilderInterface;
+use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Extension\ModuleHandlerInterface;
 use Drupal\Core\Form\FormState;
 use Drupal\Core\Render\Element;
 use Drupal\Core\Session\AccountInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\field\FieldConfigInterface;
 use Drupal\react_paragraphs\ReactParagraphsFieldsManager;
+use Drupal\rest\Attribute\RestResource;
 use Drupal\rest\Plugin\ResourceBase;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
@@ -17,15 +19,14 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 
 /**
  * Provides the form field data the React paragraphs widget needs per bundle.
- *
- * @RestResource(
- *   id = "react_paragraphs",
- *   label = @Translation("React Paragraphs"),
- *   uri_paths = {
- *     "canonical" = "/api/react-paragraphs/{entity_type_id}/{bundle}"
- *   }
- * )
  */
+#[RestResource(
+  id: 'react_paragraphs',
+  label: new TranslatableMarkup('React Paragraphs'),
+  uri_paths: [
+    'canonical' => '/api/react-paragraphs/{entity_type_id}/{bundle}',
+  ],
+)]
 class ReactParagraphsResource extends ResourceBase {
 
   /**

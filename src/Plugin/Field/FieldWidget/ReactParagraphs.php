@@ -3,24 +3,23 @@
 namespace Drupal\react_paragraphs\Plugin\Field\FieldWidget;
 
 use Drupal\Component\Utility\Html;
+use Drupal\Core\Field\Attribute\FieldWidget;
 use Drupal\Core\Field\FieldItemListInterface;
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\field\FieldConfigInterface;
 use Drupal\paragraphs\ParagraphInterface;
 use Drupal\react_paragraphs\Entity\ParagraphsRowInterface;
 
 /**
  * Plugin implementation of the 'react_paragraphs' widget.
- *
- * @FieldWidget(
- *   id = "react_paragraphs",
- *   label = @Translation("React Paragraphs"),
- *   field_types = {
- *     "entity_reference_revisions"
- *   },
- *   multiple_values = true
- * )
  */
+#[FieldWidget(
+  id: 'react_paragraphs',
+  label: new TranslatableMarkup('React Paragraphs'),
+  field_types: ['entity_reference_revisions'],
+  multiple_values: TRUE,
+)]
 class ReactParagraphs extends ReactParagraphsWidgetBase {
 
   /**

@@ -2,8 +2,11 @@
 
 namespace Drupal\react_paragraphs\Plugin\Field\FieldType;
 
+use Drupal\Core\Field\Attribute\FieldType;
 use Drupal\Core\Field\FieldStorageDefinitionInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\Core\TypedData\DataDefinition;
+use Drupal\entity_reference_revisions\EntityReferenceRevisionsFieldItemList;
 use Drupal\entity_reference_revisions\Plugin\Field\FieldType\EntityReferenceRevisionsItem;
 
 /**
@@ -13,19 +16,18 @@ use Drupal\entity_reference_revisions\Plugin\Field\FieldType\EntityReferenceRevi
  * Marked as deprecated and removed in a later release.
  *
  * @codeCoverageIgnore This will be removed in the next major release.
- *
- * @FieldType(
- *   id = "react_paragraphs",
- *   label = @Translation("React Paragraphs"),
- *   description = @Translation("My Field Type"),
- *   category = @Translation("Reference revisions"),
- *   no_ui = TRUE,
- *   default_widget = "react_paragraphs",
- *   default_formatter = "react_paragraphs",
- *   cardinality = -1,
- *   list_class = "\Drupal\entity_reference_revisions\EntityReferenceRevisionsFieldItemList"
- * )
  */
+#[FieldType(
+  id: 'react_paragraphs',
+  label: new TranslatableMarkup('React Paragraphs'),
+  description: new TranslatableMarkup('My Field Type'),
+  category: 'reference',
+  default_widget: 'react_paragraphs',
+  default_formatter: 'react_paragraphs',
+  no_ui: TRUE,
+  list_class: EntityReferenceRevisionsFieldItemList::class,
+  cardinality: -1,
+)]
 class ReactParagraphs extends EntityReferenceRevisionsItem {
 
   /**
