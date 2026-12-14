@@ -1,5 +1,11 @@
 # React Paragraphs
 
+8.3.1
+--------------------------------------------------------------------------------
+_Release Date: 2026-12-14_
+- Replace user_role_grant_permissions(), deprecated in Drupal 11.5
+- Label pull requests major, minor or patch from the info.yml version change (#134)
+
 8.3.0
 --------------------------------------------------------------------------------
 _Release Date: 2026-12-09_

@@ -85,7 +85,9 @@ abstract class ReactParagraphsFieldTestBase extends KernelTestBase {
     $this->installSchema('file', ['file_usage']);
 
     Role::create(['id' => AccountInterface::ANONYMOUS_ROLE])->save();
-    user_role_grant_permissions(AccountInterface::ANONYMOUS_ROLE, ['access content']);
+    Role::load(AccountInterface::ANONYMOUS_ROLE)
+      ->grantPermission('access content')
+      ->save();
 
     $this->createParagraphTypes();
     $this->createParagraphRow();
